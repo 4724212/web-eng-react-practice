@@ -5,6 +5,12 @@ type TodoItemProps = {
   onToggle: (id: number) => void;
 };
 
+function isOverdue(dueDate: string): boolean {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return new Date(`${dueDate}T00:00:00`) < today;
+}
+
 export function TodoItem({ todo, onToggle }: TodoItemProps) {
   return (
     <li>
