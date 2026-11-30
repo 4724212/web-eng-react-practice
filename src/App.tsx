@@ -9,9 +9,13 @@ export default function App() {
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
+    const normalizedTitle: string = title.trim();
+    if (normalizedTitle === "") {
+      return;
+    }
     const newTodo: Todo = {
       id: Date.now(),
-      title,
+      title: normalizedTitle,
       completed: false,
     };
     setTodos((current) => [...current, newTodo]);
@@ -27,18 +31,22 @@ export default function App() {
       ),
     );
   };
+
   return (
     <main>
       <h1>React TODO</h1>
-      <label>
-        新しいTODO
-        <input
-          value={title}
-          onChange={(event) => setTitle(event.target.value)}
-        />
-      </label>
+      <form onSubmit={handleSubmit}>
+        <label>
+          新しいTODO
+          <input
+            value={title}
+            onChange={(event) => setTitle(event.target.value)}
+          />
+        </label>
+        <button type="submit">追加</button>
+      </form>
       <p>入力中：{title}</p>
-      <TodoList todos={todos} />
+      <TodoList todos={todos} onToggle={toggleTodo} />
     </main>
   );
 }
